@@ -44,6 +44,32 @@ contributions, which would classically be computed a full feature matrix but can
 embedding matrix.
 
 
+Evaluation without cell-type labels
+-----------------------------------
+
+If you have batch assignments but no cell-type labels, call
+:func:`~scib.metrics.pcr_comparison` directly. The :func:`~scib.metrics.metrics`
+wrapper checks for a label column even when only PCR is enabled.
+
+Suppose ``adata_pre`` and ``adata_int`` contain the same observations before and
+after integration. Both need a batch column in ``.obs["batch"]``, and the
+integrated embedding must be in ``adata_int.obsm["X_emb"]``.
+
+.. code-block:: python
+
+    import scib
+
+    batch_score = scib.me.pcr_comparison(
+        adata_pre, adata_int, covariate="batch", embed="X_emb"
+    )
+
+A higher score means a larger relative reduction in variance explained by
+batch. This score alone cannot tell you whether cell-type differences were
+preserved. Clusters inferred separately in each batch may use the same
+cluster number for different populations, so they are not shared reference
+labels.
+
+
 kNN graph output
 ----------------
 
