@@ -37,16 +37,24 @@ def test_metrics_lisi_uses_requested_embedding(embedded_cells, with_default):
         del adata.obsm["X_emb"]
 
     expected = [
-        scib.me.clisi_graph(adata, label_key="label", type_="embed", use_rep="X_custom"),
-        scib.me.ilisi_graph(adata, batch_key="batch", type_="embed", use_rep="X_custom"),
+        scib.me.clisi_graph(
+            adata, label_key="label", type_="embed", use_rep="X_custom"
+        ),
+        scib.me.ilisi_graph(
+            adata, batch_key="batch", type_="embed", use_rep="X_custom"
+        ),
     ]
     assert np.isfinite(expected).all()
     # The alternative embedding must measurably differ, so comparing scores
     # is a test of representation selection, not just the return type.
     if with_default:
         decoy_scores = [
-            scib.me.clisi_graph(adata, label_key="label", type_="embed", use_rep="X_emb"),
-            scib.me.ilisi_graph(adata, batch_key="batch", type_="embed", use_rep="X_emb"),
+            scib.me.clisi_graph(
+                adata, label_key="label", type_="embed", use_rep="X_emb"
+            ),
+            scib.me.ilisi_graph(
+                adata, batch_key="batch", type_="embed", use_rep="X_emb"
+            ),
         ]
         assert all(np.asarray(expected) > np.asarray(decoy_scores) + 0.25)
     result = scib.me.metrics(
